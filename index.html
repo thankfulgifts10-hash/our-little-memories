@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Memories ♡</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fbfaf7;
+  color: #292925;
+  font-family: Georgia, serif;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #f3f0e9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: opacity 1s, visibility 1s;
+}
+
+.intro.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro h1 {
+  font-size: 48px;
+  font-weight: normal;
+}
+
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  margin: 35px 0;
+  background: #e7dfd3;
+  border: 1px solid #d8cdbf;
+  cursor: pointer;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #d8cbbb;
+  clip-path: polygon(0 0,100% 0,50% 65%);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 2;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.seal {
+  position: absolute;
+  top: 48%;
+  left: 44%;
+  background: #a78376;
+  color: white;
+  padding: 12px;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+#main {
+  display: none;
+  max-width: 850px;
+  margin: auto;
+  padding: 25px;
+}
+
+h1, h2 { font-weight: normal; }
+
+.hero {
+  text-align: center;
+  padding: 60px 0 30px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 72px);
+}
+
+.subtitle {
+  color: #888078;
+  font-style: italic;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin: 30px 0 55px;
+}
+
+.photos img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+.music {
+  display: block;
+  margin: 0 auto;
+  padding: 12px 22px;
+  border: 1px solid #ddd5ca;
+  background: white;
+  cursor: pointer;
+}
+
+.section {
+  border-top: 1px solid #e8e5de;
+  padding: 45px 0;
+  text-align: center;
+}
+
+.letter {
+  max-width: 620px;
+  margin: auto;
+  padding: 35px;
+  background: white;
+  border: 1px solid #e8e5de;
+  text-align: left;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.game {
+  max-width: 600px;
+  margin: auto;
+  padding: 25px;
+  background: #f1eee8;
+}
+
+.game img {
+  width: 100%;
+  max-height: 330px;
+  object-fit: cover;
+  margin: 20px 0;
+}
+
+.answers button {
+  margin: 6px;
+  padding: 12px 17px;
+  background: white;
+  border: 1px solid #ddd5ca;
+  cursor: pointer;
+}
+
+.answers button:hover {
+  background: #e7dfd3;
+}
+
+#result {
+  color: #9b786c;
+  margin: 20px;
+  font-style: italic;
+}
+
+@media(max-width:550px) {
+  .photos { gap: 6px; }
+  .letter { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro">
+  <p>A LITTLE SURPRISE FOR YOU</p>
+  <h1>You've got<br><i>a letter.</i></h1>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="seal">♡</div>
+  </div>
+
+  <button class="music" onclick="openLetter()">
+    Open your letter ♡
+  </button>
+</div>
+
+<main id="main">
+
+  <header class="hero">
+    <p>A SMALL THING, JUST FOR YOU</p>
+    <h1>Our little<br><i>collection.</i></h1>
+    <p class="subtitle">A few memories, a few words, and a song.</p>
+  </header>
+
+  <div class="photos">
+    <img src="assets/memory-1.webp" alt="Our memory 1">
+    <img src="assets/memory-2.webp" alt="Our memory 2">
+    <img src="assets/memory-3.webp" alt="Our memory 3">
+  </div>
+
+  <button class="music" onclick="toggleMusic()" id="musicButton">
+    ♫ Play our song
+  </button>
+
+  <audio id="song" loop>
+    <source src="assets/our-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <section class="section">
+    <p>01 · A NOTE FROM ME</p>
+    <h2>For you, always.</h2>
+
+    <div class="letter" id="letter">
+Dear friend,
+
+I don't say it enough, but I'm really glad life brought us into each other's orbit.
+
+Some of my favourite moments are the little ones — the laughs that went on too long, the conversations that fixed an ordinary day, and all the memories that somehow became our stories.
+
+Thank you for being you, and for being part of my life.
+
+Here's to more spontaneous plans, ridiculous laughter, and memories we'll keep talking about.
+
+With lots of love,
+♡
+    </div>
+  </section>
+
+  <section class="section">
+    <p>02 · A LITTLE TRIP DOWN MEMORY LANE</p>
+    <h2>Guess the memory.</h2>
+    <p class="subtitle">Let's see how well you remember us.</p>
+
+    <div class="game">
+      <p id="progress">MEMORY 1 / 3</p>
+
+      <img id="gamePhoto" src="assets/memory-1.webp">
+
+      <h3 id="question">Where were we when we took this picture?</h3>
+
+      <div class="answers" id="answers"></div>
+
+      <p id="result"></p>
+
+      <button class="music" id="next" onclick="nextQuestion()" hidden>
+        Next memory →
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>And that's the thing about us ♡</h2>
+    <p class="subtitle">
+      There's always another memory waiting to happen.
+    </p>
+  </section>
+
+</main>
+
+<script>
+const song = document.getElementById("song");
+
+function openLetter() {
+  document.getElementById("envelope").classList.add("open");
+
+  song.play().catch(() => {});
+
+  setTimeout(() => {
+    document.getElementById("intro").classList.add("hide");
+    document.getElementById("main").style.display = "block";
+  }, 900);
+}
+
+function toggleMusic() {
+  const button = document.getElementById("musicButton");
+
+  if (song.paused) {
+    song.play();
+    button.textContent = "Ⅱ Pause our song";
+  } else {
+    song.pause();
+    button.textContent = "♫ Play our song";
+  }
+}
+
+const memories = [
+  {
+    question: "Where were we when we took this picture?",
+    photo: "assets/memory-1.webp",
+    answers: ["Out together", "At college", "On a trip"]
+  },
+  {
+    question: "What do you remember about this moment?",
+    photo: "assets/memory-2.webp",
+    answers: ["Getting dressed up together", "Studying", "Waiting for food"]
+  },
+  {
+    question: "Which memory is this one?",
+    photo: "assets/memory-3.webp",
+    answers: ["Our little photo moment", "A random day", "A photoshoot"]
+  }
+];
+
+let current = 0;
+
+function showQuestion() {
+  const m = memories[current];
+
+  document.getElementById("progress").textContent =
+    `MEMORY ${current + 1} / ${memories.length}`;
+
+  document.getElementById("question").textContent = m.question;
+  document.getElementById("gamePhoto").src = m.photo;
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  m.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.textContent = answer;
+
+    button.onclick = () => {
+      [...answers.children].forEach(b => b.disabled = true);
+
+      document.getElementById("result").textContent =
+        index === 0
+        ? "You got it! You really do remember. ♡"
+        : "Not quite! But this memory is still special. ♡";
+
+      document.getElementById("next").hidden = false;
+    };
+
+    answers.appendChild(button);
+  });
+
+  document.getElementById("result").textContent = "";
+  document.getElementById("next").hidden = true;
+}
+
+function nextQuestion() {
+  current++;
+
+  if (current >= memories.length) {
+    current = 0;
+  }
+
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
